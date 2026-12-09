@@ -10,4 +10,5 @@ var WireSet = wire.NewSet(
 	InitializeGoquDB,
 	NewAccountDataAccessor,
 	NewAccounPasswordDataAccessor,
+	NewTokenPublicKeyDataAccessor,
 )
