@@ -24,7 +24,7 @@ func NewConsumerHandler(handlerFunc HandlerFunc, doneChanel chan struct{}) consu
 func (h consumerHandler) Setup(sarama.ConsumerGroupSession) error   { return nil }
 func (h consumerHandler) Cleanup(sarama.ConsumerGroupSession) error { return nil }
 
-func (h consumerHandler) ConsumerClaim (session sarama.ConsumerGroupSession, claim sarama.ConsumerGroupClaim) error{
+func (h consumerHandler) ConsumeClaim (session sarama.ConsumerGroupSession, claim sarama.ConsumerGroupClaim) error{
 	for {
 		select {
 		case message, ok := <-claim.Messages():
